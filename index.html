@@ -32,9 +32,12 @@
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Grondopzuigen",
-      "legalName": "Grondzuigtechniek Nederland B.V.",
+      "legalName": "MA Holding B.V.",
+      "alternateName": "Grondzuigtechniek Nederland",
+      "vatID": "NL858452121B01",
       "url": "https://grondopzuigen.nl/",
       "telephone": "+31636273933",
+      "address": { "@type": "PostalAddress", "streetAddress": "Admiraal de Ruyterstraat 104", "postalCode": "3262 XG", "addressLocality": "Oud-Beijerland", "addressCountry": "NL" },
       "email": "info@grondopzuigen.nl",
       "areaServed": ["Hoeksche Waard", "Rotterdam"],
       "description": "Grondzuigwerkzaamheden voor infra, bouw en industrie: kabels en leidingen vrijzuigen."
@@ -92,6 +95,7 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 90px;
         }
 
         body {
@@ -601,6 +605,19 @@
             color: var(--carbon);
         }
 
+        .footer-links a {
+            display: inline-block;
+            margin-right: 18px;
+            font-weight: 600;
+            color: var(--carbon);
+            text-decoration: underline solid var(--orange) 2px;
+            text-underline-offset: .3em;
+        }
+
+        .contact-row a {
+            text-decoration: none;
+        }
+
         .footer-legal {
             margin-top: 6px;
             font-size: 12px;
@@ -801,6 +818,8 @@
             <a href="#waarom">Waarom grondzuigen</a>
 
             <a href="#partners">Samenwerken</a>
+
+            <a href="#contact">Contact</a>
 
             <a href="#contact" class="header-cta">Machine nodig?</a>
 
@@ -1061,13 +1080,13 @@
             </h3>
 
             <div class="contact-row">
-                <small>Website</small>
-                <strong>grondopzuigen.nl</strong>
+                <small>Bedrijf</small>
+                <strong>MA Holding B.V. h.o.d.n. Grondopzuigen en Grondzuigtechniek Nederland</strong>
             </div>
 
             <div class="contact-row">
-                <small>E-mail</small>
-                <strong><a href="mailto:info@grondopzuigen.nl">info@grondopzuigen.nl</a></strong>
+                <small>Adres</small>
+                <strong>Admiraal de Ruyterstraat 104<br>3262 XG Oud-Beijerland</strong>
             </div>
 
             <div class="contact-row">
@@ -1076,8 +1095,18 @@
             </div>
 
             <div class="contact-row">
+                <small>E-mail</small>
+                <strong><a href="mailto:info@grondopzuigen.nl">info@grondopzuigen.nl</a></strong>
+            </div>
+
+            <div class="contact-row">
                 <small>Werkgebied</small>
                 <strong>Hoeksche Waard en Rotterdam</strong>
+            </div>
+
+            <div class="contact-row">
+                <small>KvK en BTW</small>
+                <strong>KvK 70768064<br>BTW NL858452121B01</strong>
             </div>
 
         </div>
@@ -1098,13 +1127,17 @@
             <br>
             Kracht om ruimte te maken.
             <div class="footer-legal">
-                Grondzuigtechniek Nederland B.V.
-                <!-- TODO: KVK-nummer en btw-nummer hier invullen -->
+                MA Holding B.V. h.o.d.n. Grondopzuigen en Grondzuigtechniek Nederland
+                <br>
+                KvK 70768064 · BTW NL858452121B01
             </div>
         </div>
 
-        <div>
-            © <span id="year"></span> grondopzuigen.nl
+
+        <div class="footer-links">
+            <a href="privacy.html">Privacyverklaring</a>
+            <a href="algemene-voorwaarden.html">Algemene voorwaarden</a>
+            <div class="footer-legal">© <span id="year"></span> grondopzuigen.nl</div>
         </div>
 
     </div>
