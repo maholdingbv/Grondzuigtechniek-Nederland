@@ -3,18 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171A1D">
 
-    <title>Grondzuigtechniek Nederland | Grondopzuigen.nl</title>
+    <title>Grondopzuigen | Kabels en leidingen vrijzuigen in de Hoeksche Waard en Rotterdam</title>
 
     <meta name="description"
-          content="Professionele grondzuigwerkzaamheden voor infra, bouw en industrie. Kabels en leidingen gecontroleerd vrijzuigen. Landelijk inzetbaar vanuit regio Rotterdam.">
+          content="Grondopzuigen vrijzuigt kabels en leidingen en verwijdert grond en los materiaal waar gecontroleerd werken nodig is. Voor aannemers en collega-grondzuigbedrijven in de Hoeksche Waard en Rotterdam.">
+
+    <link rel="preload" href="assets/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="canonical" href="https://grondopzuigen.nl/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:site_name" content="Grondopzuigen">
+    <meta property="og:title" content="Grondopzuigen | Kabels vrij. Werk door.">
+    <meta property="og:description" content="Kabels en leidingen vrijzuigen in de Hoeksche Waard en Rotterdam.">
+    <meta property="og:url" content="https://grondopzuigen.nl/">
+    <meta property="og:image" content="https://grondopzuigen.nl/assets/herogrondzuiger.JPG">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Grondopzuigen",
+      "legalName": "Grondzuigtechniek Nederland B.V.",
+      "url": "https://grondopzuigen.nl/",
+      "telephone": "+31636273933",
+      "email": "info@grondopzuigen.nl",
+      "areaServed": ["Hoeksche Waard", "Rotterdam"],
+      "description": "Grondzuigwerkzaamheden voor infra, bouw en industrie: kabels en leidingen vrijzuigen."
+    }
+    </script>
 
     <style>
 
+
         /* =========================================================
-           GRONDZUIGTECHNIEK NEDERLAND
-           BASIS HUISSTIJL
+           GRONDOPZUIGEN
+           HUISSTIJL: Carbon + wit, Signal Orange alleen als accent
         ========================================================= */
+
+        @font-face {
+            font-family: "Archivo";
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url("assets/fonts/archivo-400.woff2") format("woff2");
+        }
+
+        @font-face {
+            font-family: "Archivo";
+            font-style: normal;
+            font-weight: 600;
+            font-display: swap;
+            src: url("assets/fonts/archivo-600.woff2") format("woff2");
+        }
+
+        @font-face {
+            font-family: "Archivo";
+            font-style: normal;
+            font-weight: 800;
+            font-display: swap;
+            src: url("assets/fonts/archivo-800.woff2") format("woff2");
+        }
 
         :root {
             --carbon: #171A1D;
@@ -38,7 +91,7 @@
         }
 
         body {
-            font-family: Aptos, Arial, Helvetica, sans-serif;
+            font-family: "Archivo", Arial, Helvetica, sans-serif;
             color: var(--text);
             background: var(--white);
             line-height: 1.55;
@@ -71,19 +124,19 @@
         h1,
         h2,
         h3 {
-            font-family: "Aptos Display", Aptos, Arial, sans-serif;
+            font-family: "Archivo", Arial, Helvetica, sans-serif;
             line-height: 1.05;
             font-weight: 800;
         }
 
         h1 {
             font-size: clamp(48px, 7vw, 92px);
-            letter-spacing: -3px;
+            letter-spacing: -1.5px;
         }
 
         h2 {
             font-size: clamp(34px, 4vw, 56px);
-            letter-spacing: -1.5px;
+            letter-spacing: -0.5px;
         }
 
         h3 {
@@ -122,21 +175,20 @@
             display: flex;
             align-items: center;
             gap: 13px;
-            min-width: 300px;
+            min-width: 0;
         }
 
-      .brand-mark {
-    filter: url(#brand-accent-orange);
-    width: 52px;
-    height: 52px;
-    object-fit: contain;
-    display: block;
-    flex-shrink: 0;
-}
+        .brand-mark {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+            display: block;
+            flex-shrink: 0;
+        }
 
         .brand-name {
             line-height: 1;
-            font-family: "Aptos Display", Aptos, Arial, sans-serif;
+            font-family: "Archivo", Arial, Helvetica, sans-serif;
             font-weight: 800;
             text-transform: uppercase;
         }
@@ -149,9 +201,13 @@
 
         .brand-name-sub {
             display: block;
-            color: var(--carbon);
-            font-size: 18px;
-            margin-top: 3px;
+            color: var(--steel);
+            font-family: "Archivo", Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .2px;
+            text-transform: none;
+            margin-top: 5px;
         }
 
         nav {
@@ -159,7 +215,7 @@
             align-items: center;
             gap: 28px;
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         nav a {
@@ -351,7 +407,10 @@
             display: block;
             width: 100%;
             height: auto;
-            margin-top: 24px;
+            aspect-ratio: 5 / 3;
+            object-fit: cover;
+            object-position: center 78%;
+            margin-top: clamp(24px, 5vw, 64px);
         }
 
         .intro-copy p {
@@ -364,200 +423,8 @@
             padding-left: 22px;
             border-left: 2px solid var(--orange);
             font-size: 24px !important;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--carbon) !important;
-        }
-
-
-        /* =========================================================
-           SERVICES
-        ========================================================= */
-
-        .services {
-            background: var(--light);
-        }
-
-        .section-heading {
-            max-width: 760px;
-            margin-bottom: 50px;
-        }
-
-        .section-heading p {
-            margin-top: 17px;
-            color: var(--steel);
-        }
-
-        .service-feature {
-            display: grid;
-            grid-template-columns: 1.05fr .95fr;
-            background: white;
-            margin-bottom: 22px;
-            min-height: 480px;
-            overflow: hidden;
-        }
-
-        .service-feature-image {
-            min-height: 480px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .service-feature-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-        }
-
-        .service-feature-copy {
-            padding: 55px;
-            color: var(--carbon);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .service-feature-copy .eyebrow {
-            color: var(--carbon);
-        }
-
-        .service-feature-copy h3 {
-            font-size: clamp(30px, 3vw, 44px);
-            margin-bottom: 20px;
-        }
-
-        .service-feature-copy p {
-            color: var(--steel);
-            max-width: 480px;
-        }
-
-        .feature-detail {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border);
-            font-size: 15px;
-            color: var(--steel);
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .card {
-            background: white;
-            border: 1px solid var(--border);
-            padding: 35px 30px;
-            min-height: 265px;
-            position: relative;
-            transition: .2s;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: var(--steel);
-        }
-
-        .card-number {
-            color: var(--carbon);
-            font-weight: 800;
-            font-family: monospace;
-            font-size: 13px;
-            margin-bottom: 35px;
-        }
-
-        .card h3 {
-            margin-bottom: 13px;
-        }
-
-        .card p {
-            color: var(--steel);
-            font-size: 15px;
-        }
-
-
-        /* =========================================================
-           VALUE
-        ========================================================= */
-
-        .value {
-            background: var(--light);
-            color: var(--carbon);
-        }
-
-        .value-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-        }
-
-        .value h2 span {
-            color: var(--carbon);
-        }
-
-        .value-copy > p {
-            color: var(--steel);
-            margin-top: 22px;
-            max-width: 600px;
-        }
-
-        .value-list {
-            margin-top: 35px;
-        }
-
-        .value-item {
-            display: grid;
-            grid-template-columns: 50px 1fr;
-            gap: 20px;
-            padding: 23px 0;
-            border-top: 1px solid var(--border);
-        }
-
-        .value-number {
-            color: var(--carbon);
-            font-family: monospace;
-            font-size: 15px;
-            padding-top: 5px;
-        }
-
-        .value-item p {
-            color: var(--steel);
-            font-size: 15px;
-            margin-top: 5px;
-        }
-
-        .quote-panel {
-            background: var(--concrete);
-            color: var(--carbon);
-            min-height: 420px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 50px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .quote-panel::before {
-            content: "G";
-            position: absolute;
-            font-family: Arial Black, Arial;
-            font-size: 380px;
-            font-weight: 900;
-            line-height: .7;
-            color: rgba(23,26,29,.07);
-            right: -25px;
-            top: 45px;
-        }
-
-        .quote-panel blockquote {
-            font-size: 33px;
-            font-weight: 800;
-            line-height: 1.15;
-            position: relative;
-            z-index: 2;
         }
 
 
@@ -641,44 +508,6 @@
             font-weight: 800;
             border-bottom: 1px solid var(--steel);
             padding-bottom: 3px;
-        }
-
-
-        /* =========================================================
-           PROCESS
-        ========================================================= */
-
-        .process {
-            background: var(--concrete);
-        }
-
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            margin-top: 50px;
-        }
-
-        .step {
-            padding: 28px 30px 28px 0;
-            border-top: 3px solid var(--carbon);
-            margin-right: 25px;
-        }
-
-        .step-number {
-            color: var(--carbon);
-            font-family: monospace;
-            font-weight: 800;
-            margin-bottom: 23px;
-        }
-
-        .step h3 {
-            font-size: 21px;
-            margin-bottom: 9px;
-        }
-
-        .step p {
-            color: var(--steel);
-            font-size: 14px;
         }
 
 
@@ -768,6 +597,11 @@
             color: var(--carbon);
         }
 
+        .footer-legal {
+            margin-top: 6px;
+            font-size: 12px;
+        }
+
 
         /* =========================================================
            RESPONSIVE
@@ -801,8 +635,6 @@
             }
 
             .intro-grid,
-            .value-grid,
-            .service-feature,
             .partner-main,
             .contact-grid {
                 grid-template-columns: 1fr;
@@ -816,28 +648,12 @@
                 min-height: auto;
             }
 
-            .service-feature-image {
-                min-height: 480px;
-            }
-
-            .service-feature-copy {
-                padding: 45px;
-            }
-
             .partner-main-image {
                 min-height: 480px;
             }
 
             .partner-main-copy {
                 padding: 50px;
-            }
-
-            .cards {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .steps {
-                grid-template-columns: 1fr 1fr;
             }
 
             .contact-main {
@@ -866,9 +682,12 @@
                 height: 40px;
             }
 
-            .brand-name-main,
+            .brand-name-main {
+                font-size: 15px;
+            }
+
             .brand-name-sub {
-                font-size: 13px;
+                font-size: 11px;
             }
 
             nav {
@@ -877,7 +696,7 @@
 
             h1 {
                 font-size: 49px;
-                letter-spacing: -2px;
+                letter-spacing: -1px;
             }
 
             section {
@@ -901,9 +720,7 @@
                 font-size: 18px;
             }
 
-            .usp-grid,
-            .cards,
-            .steps {
+            .usp-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -914,32 +731,6 @@
 
             .intro-grid {
                 gap: 35px;
-            }
-
-            .service-feature {
-                margin-left: -15px;
-                margin-right: -15px;
-            }
-
-            .service-feature-image {
-                min-height: 390px;
-            }
-
-            .service-feature-copy {
-                padding: 38px 30px;
-            }
-
-            .cards {
-                gap: 12px;
-            }
-
-            .quote-panel {
-                padding: 35px;
-                min-height: 330px;
-            }
-
-            .quote-panel blockquote {
-                font-size: 27px;
             }
 
             .partner-main {
@@ -973,41 +764,29 @@
 
         }
 
-    </style>
+        </style>
 </head>
 
 
 <body>
-<svg width="0" height="0" style="position: absolute" aria-hidden="true">
-    <filter id="brand-accent-orange" color-interpolation-filters="sRGB">
-        <!-- Convert the lime accent while preserving neutral whites and darks. -->
-        <feColorMatrix type="matrix" values="
-            1  0.358 -0.358 0 0
-            0  0.461  0.539 0 0
-            0 -0.031  1.031 0 0
-            0  0      0     1 0"/>
-    </filter>
-</svg>
 
-
-<!-- =========================================================
-     HEADER
-========================================================= -->
+<!-- HEADER -->
 
 <header>
 
     <div class="container header-inner">
 
-        <a href="#" class="brand">
+        <a href="#" class="brand" aria-label="Grondopzuigen, naar boven">
 
-            <img
-    src="assets/logoG.png"
-    class="brand-mark"
-    alt="Grondzuigtechniek Nederland">
+            <img src="assets/logoG.png"
+                 class="brand-mark"
+                 alt="Grondopzuigen logo"
+                 width="52"
+                 height="52">
 
             <span class="brand-name">
-                <span class="brand-name-main">Grondzuigtechniek</span>
-                <span class="brand-name-sub">Nederland</span>
+                <span class="brand-name-main">Grondopzuigen</span>
+                <span class="brand-name-sub">Hoeksche Waard en Rotterdam</span>
             </span>
 
         </a>
@@ -1015,24 +794,19 @@
 
         <nav id="mainNav">
 
-            <a href="#waarom">
-                Waarom grondzuigen
-            </a>
+            <a href="#waarom">Waarom grondzuigen</a>
 
-            <a href="#partners">
-                Samenwerken
-            </a>
+            <a href="#partners">Samenwerken</a>
 
-            <a href="#contact"
-               class="header-cta">
-                Machine nodig?
-            </a>
+            <a href="#contact" class="header-cta">Werk aanvragen</a>
 
         </nav>
 
 
         <button class="menu-button"
                 aria-label="Menu openen"
+                aria-controls="mainNav"
+                aria-expanded="false"
                 onclick="toggleMenu()">
             ☰
         </button>
@@ -1042,10 +816,7 @@
 </header>
 
 
-
-<!-- =========================================================
-     HERO
-========================================================= -->
+<!-- HERO -->
 
 <section class="hero">
 
@@ -1054,83 +825,54 @@
         <div class="hero-content">
 
             <div class="eyebrow">
-                Grondzuigtechniek • Infra • Bouw • Industrie
+                Grondopzuigen • Infra • Bouw • Industrie
             </div>
 
             <h1>
-                GRONDZUIGEN.
-                <span>RUIMTE OM DOOR TE WERKEN.</span>
+                KABELS VRIJ.
+                <span>WERK DOOR.</span>
             </h1>
 
             <p class="hero-text">
-                Kabels en leidingen vrijzuigen, tracés vrijmaken
-                en grond of los materiaal verwijderen waar
-                gecontroleerd werken nodig is.
+                Grondopzuigen vrijzuigt kabels en leidingen, maakt tracés vrij
+                en verwijdert grond of los materiaal waar gecontroleerd werken
+                nodig is. In de Hoeksche Waard en Rotterdam.
             </p>
-
 
             <div class="hero-actions">
 
-                <a href="#contact"
-                   class="btn btn-primary">
-                    Machine nodig?
+                <a href="#contact" class="btn btn-primary">
+                    Werk aanvragen
                 </a>
 
             </div>
 
         </div>
 
-
     </div>
 
 </section>
 
 
-
-<!-- =========================================================
-     PRAKTIJK BAR
-========================================================= -->
+<!-- PRAKTIJK BAR -->
 
 <div class="usp-bar">
 
     <div class="container usp-grid">
 
         <div class="usp">
-
-            <strong>
-                KABELS & LEIDINGEN
-            </strong>
-
-            <span>
-                Gecontroleerd vrijzuigen rondom bestaande infra.
-            </span>
-
+            <strong>KABELS & LEIDINGEN</strong>
+            <span>Gecontroleerd vrijzuigen rondom bestaande infra.</span>
         </div>
 
-
         <div class="usp">
-
-            <strong>
-                GROND & MATERIAAL
-            </strong>
-
-            <span>
-                Gericht verwijderen zoals uitzuigen van kruipruimtes, kelders of wegzuigen van daken
-            </span>
-
+            <strong>GROND & MATERIAAL</strong>
+            <span>Gericht verwijderen, zoals uitzuigen van kruipruimtes, kelders of wegzuigen van daken.</span>
         </div>
 
-
         <div class="usp">
-
-            <strong>
-                EXTRA CAPACITEIT
-            </strong>
-
-            <span>
-                Snel schakelen voor projectwerk en piekbelasting.
-            </span>
-
+            <strong>EXTRA CAPACITEIT</strong>
+            <span>Snel schakelen voor projectwerk en piekbelasting.</span>
         </div>
 
     </div>
@@ -1138,10 +880,7 @@
 </div>
 
 
-
-<!-- =========================================================
-     INTRO
-========================================================= -->
+<!-- INTRO -->
 
 <section id="waarom">
 
@@ -1150,20 +889,12 @@
         <div>
 
             <div class="eyebrow">
-                Grondzuigtechniek in de praktijk
+                Grondzuigen in de praktijk
             </div>
 
             <h2>
                 Vrijzuigen waar gecontroleerd werken nodig is.
             </h2>
-
-            <img class="intro-image"
-                 src="assets/vrijzuigenleiding.jpeg"
-                 alt="Medewerker zuigt met een zuigbuis een leiding vrij"
-                 width="1200"
-                 height="1600"
-                 loading="lazy"
-                 decoding="async">
 
         </div>
 
@@ -1184,9 +915,9 @@
             </p>
 
             <p>
-                Grondzuigtechniek Nederland levert grondzuigcapaciteit
-                voor aannemers, infrabedrijven, bouwbedrijven, industrie
-                en collega-grondzuigbedrijven.
+                Grondopzuigen levert grondzuigcapaciteit voor aannemers,
+                infrabedrijven, bouwbedrijven, industrie en
+                collega-grondzuigbedrijven.
             </p>
 
             <p class="big-statement">
@@ -1197,13 +928,18 @@
 
     </div>
 
+    <img class="intro-image"
+         src="assets/vrijzuigenleiding.jpeg"
+         alt="Medewerker zuigt met een zuigbuis een leiding vrij"
+         width="1200"
+         height="1600"
+         loading="lazy"
+         decoding="async">
+
 </section>
 
 
-
-<!-- =========================================================
-     PARTNERS / AANNEMERS
-========================================================= -->
+<!-- PARTNERS / AANNEMERS -->
 
 <section id="partners">
 
@@ -1222,19 +958,15 @@
         </div>
 
 
-        <!-- AANNEMERS MET BEELD -->
-
         <div class="partner-main">
 
             <div class="partner-main-image">
 
-                <img
-                    src="assets/aannemerbouwplaats.png"
-                    alt="Uitvoerder bij kabel- en leidingwerk op de bouwplaats"
-                    loading="lazy">
+                <img src="assets/aannemerbouwplaats.png"
+                     alt="Uitvoerder bij kabel- en leidingwerk op de bouwplaats"
+                     loading="lazy">
 
             </div>
-
 
             <div class="partner-main-copy">
 
@@ -1255,8 +987,6 @@
 
         </div>
 
-
-        <!-- COLLEGA GRONDZUIGBEDRIJVEN -->
 
         <div class="partner-grid">
 
@@ -1285,13 +1015,9 @@
 </section>
 
 
+<!-- CONTACT -->
 
-<!-- =========================================================
-     CONTACT
-========================================================= -->
-
-<section class="contact"
-         id="contact">
+<section class="contact" id="contact">
 
     <div class="contact-grid">
 
@@ -1302,19 +1028,17 @@
             </h2>
 
             <p>
-                Bel ons of stuur een WhatsApp-bericht met de
+                Bel of stuur een WhatsApp-bericht met de
                 werkzaamheden, locatie en gewenste datum.
             </p>
 
-
             <div class="hero-actions">
 
-                <a href="tel:+31636273933"
-                   class="btn btn-primary">
+                <a href="tel:+31636273933" class="btn btn-primary">
                     Bel direct
                 </a>
 
-                <a href="https://wa.me/31636273933?text=Hallo%2C%20ik%20wil%20graag%20een%20project%20of%20de%20inzet%20van%20een%20grondzuigmachine%20bespreken."
+                <a href="https://wa.me/31636273933?text=Hallo%2C%20ik%20wil%20graag%20een%20project%20of%20grondzuigwerk%20bespreken."
                    class="btn btn-outline"
                    target="_blank"
                    rel="noopener">
@@ -1329,72 +1053,27 @@
         <div class="contact-details">
 
             <h3>
-                Grondzuigtechniek Nederland B.V.
+                Grondopzuigen
             </h3>
 
-
             <div class="contact-row">
-
-                <small>
-                    Website
-                </small>
-
-                <strong>
-                    grondopzuigen.nl
-                </strong>
-
+                <small>Website</small>
+                <strong>grondopzuigen.nl</strong>
             </div>
 
-
             <div class="contact-row">
-
-                <small>
-                    E-mail
-                </small>
-
-                <strong>
-                    info@grondopzuigen.nl
-                </strong>
-
+                <small>E-mail</small>
+                <strong><a href="mailto:info@grondopzuigen.nl">info@grondopzuigen.nl</a></strong>
             </div>
 
-
             <div class="contact-row">
-
-                <small>
-                    Telefoon
-                </small>
-
-                <strong>
-                    06 36 27 39 33
-                </strong>
-
+                <small>Telefoon</small>
+                <strong><a href="tel:+31636273933">06 36 27 39 33</a></strong>
             </div>
 
-
             <div class="contact-row">
-
-                <small>
-                    Operationele basis
-                </small>
-
-                <strong>
-                    Regio Rotterdam
-                </strong>
-
-            </div>
-
-
-            <div class="contact-row">
-
-                <small>
-                    Werkgebied
-                </small>
-
-                <strong>
-                    Nederland
-                </strong>
-
+                <small>Werkgebied</small>
+                <strong>Hoeksche Waard en Rotterdam</strong>
             </div>
 
         </div>
@@ -1404,27 +1083,21 @@
 </section>
 
 
-
-<!-- =========================================================
-     FOOTER
-========================================================= -->
+<!-- FOOTER -->
 
 <footer>
 
     <div class="container footer-inner">
 
         <div>
-
-            <strong>
-                Grondzuigtechniek Nederland B.V.
-            </strong>
-
+            <strong>Grondopzuigen</strong>
             <br>
-
             Kracht om ruimte te maken.
-
+            <div class="footer-legal">
+                Grondzuigtechniek Nederland B.V.
+                <!-- TODO: KVK-nummer en btw-nummer hier invullen -->
+            </div>
         </div>
-
 
         <div>
             © <span id="year"></span> grondopzuigen.nl
@@ -1435,24 +1108,23 @@
 </footer>
 
 
-
 <script>
 
     function toggleMenu() {
-
-        document
-            .getElementById("mainNav")
-            .classList
-            .toggle("active");
-
+        var nav = document.getElementById("mainNav");
+        var open = nav.classList.toggle("active");
+        document.querySelector(".menu-button").setAttribute("aria-expanded", open);
     }
 
+    document.querySelectorAll("#mainNav a").forEach(function (a) {
+        a.addEventListener("click", function () {
+            document.getElementById("mainNav").classList.remove("active");
+        });
+    });
 
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
 
 </script>
-
 
 </body>
 </html>
