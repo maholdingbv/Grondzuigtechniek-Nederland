@@ -138,7 +138,7 @@
         }
 
         h1 {
-            font-size: clamp(48px, 7vw, 92px);
+            font-size: clamp(44px, min(5.6vw, 9.2vh), 84px);
             letter-spacing: -2px;
         }
 
@@ -265,7 +265,7 @@
             background-size: cover;
             background-position: center center;
 
-            min-height: 690px;
+            min-height: min(620px, calc(100svh - 84px));
             color: var(--carbon);
             display: flex;
             align-items: center;
@@ -276,14 +276,14 @@
         .hero-grid {
             display: grid;
             align-items: center;
-            min-height: 690px;
+            min-height: min(620px, calc(100svh - 84px));
             position: relative;
             z-index: 2;
         }
 
         .hero-content {
-            max-width: 780px;
-            padding: 80px 0;
+            max-width: 900px;
+            padding: 48px 0;
         }
 
         .hero .eyebrow {
@@ -295,13 +295,14 @@
             display: block;
             width: 52px;
             height: 3px;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             background: var(--orange);
         }
 
         .hero h1 span {
             color: var(--carbon);
             display: block;
+            text-wrap: balance;
         }
 
         .hero-text {
