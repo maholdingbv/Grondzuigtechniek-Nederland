@@ -18,9 +18,7 @@
 
         :root {
             --carbon: #171A1D;
-            --carbon-dark: #0D0F11;
-            --lime: #C7E500;
-            --lime-dark: #AAC300;
+            --orange: #FF5F00;
             --white: #FFFFFF;
             --concrete: #E8E6E1;
             --light: #F5F5F2;
@@ -66,7 +64,7 @@
             font-weight: 800;
             letter-spacing: 2px;
             text-transform: uppercase;
-            color: var(--lime-dark);
+            color: var(--carbon);
             margin-bottom: 12px;
         }
 
@@ -103,14 +101,14 @@
 
         header {
             height: 84px;
-            background: var(--carbon);
-            color: white;
+            background: white;
+            color: var(--carbon);
             display: flex;
             align-items: center;
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(255,255,255,.1);
+            border-bottom: 1px solid var(--border);
         }
 
         .header-inner {
@@ -128,6 +126,7 @@
         }
 
       .brand-mark {
+    filter: url(#brand-accent-orange);
     width: 52px;
     height: 52px;
     object-fit: contain;
@@ -150,7 +149,7 @@
 
         .brand-name-sub {
             display: block;
-            color: var(--lime);
+            color: var(--carbon);
             font-size: 18px;
             margin-top: 3px;
         }
@@ -168,28 +167,23 @@
             transition: .2s;
         }
 
-        nav a:hover {
+        nav a:not(.header-cta):is(:hover, :focus-visible) {
             opacity: 1;
-            color: var(--lime);
+            text-decoration: underline solid var(--orange) 2px;
+            text-underline-offset: .4em;
         }
 
-        .header-cta {
-            background: var(--lime);
-            color: var(--carbon);
+        nav .header-cta {
+            opacity: 1;
             padding: 13px 19px;
             font-weight: 800;
-        }
-
-        .header-cta:hover {
-            color: var(--carbon);
-            background: white;
         }
 
         .menu-button {
             display: none;
             border: 0;
             background: none;
-            color: white;
+            color: var(--carbon);
             font-size: 28px;
             cursor: pointer;
         }
@@ -201,42 +195,22 @@
 
         .hero {
             background:
-                linear-gradient(
-                    90deg,
-                    rgba(13,15,17,.97) 0%,
-                    rgba(13,15,17,.92) 32%,
-                    rgba(13,15,17,.74) 52%,
-                    rgba(13,15,17,.32) 76%,
-                    rgba(13,15,17,.12) 100%
-                ),
+                linear-gradient(90deg, #F5F5F2 0%, #F5F5F2 45%, rgba(245,245,242,.94) 56%, rgba(245,245,242,.15) 81%),
                 url("assets/herogrondzuiger.JPG");
 
             background-size: cover;
             background-position: center center;
 
             min-height: 690px;
-            color: white;
+            color: var(--carbon);
             display: flex;
             align-items: center;
             position: relative;
             overflow: hidden;
         }
 
-        .hero::after {
-            content: "";
-            width: 600px;
-            height: 600px;
-            border: 120px solid rgba(199,229,0,.035);
-            position: absolute;
-            right: -130px;
-            top: 70px;
-            transform: rotate(15deg);
-            pointer-events: none;
-        }
-
         .hero-grid {
             display: grid;
-            grid-template-columns: 1.15fr .85fr;
             align-items: center;
             min-height: 690px;
             position: relative;
@@ -249,11 +223,20 @@
         }
 
         .hero .eyebrow {
-            color: var(--lime);
+            color: var(--carbon);
+        }
+
+        .hero h1::before {
+            content: "";
+            display: block;
+            width: 52px;
+            height: 3px;
+            margin-bottom: 20px;
+            background: var(--orange);
         }
 
         .hero h1 span {
-            color: var(--lime);
+            color: var(--carbon);
             display: block;
         }
 
@@ -261,7 +244,7 @@
             font-size: 21px;
             max-width: 680px;
             margin-top: 25px;
-            color: rgba(255,255,255,.84);
+            color: var(--steel);
         }
 
         .hero-actions {
@@ -283,54 +266,31 @@
             transition: .2s;
         }
 
+        .header-cta,
         .btn-primary {
-            background: var(--lime);
+            background: var(--orange);
             color: var(--carbon);
         }
 
+        .header-cta:hover,
         .btn-primary:hover {
-            background: white;
+            background: #E85600;
+        }
+
+        .header-cta:focus-visible,
+        .btn-primary:focus-visible {
+            outline: 2px solid var(--carbon);
+            outline-offset: 3px;
         }
 
         .btn-outline {
-            border-color: rgba(255,255,255,.4);
-            color: white;
+            border-color: var(--steel);
+            color: var(--carbon);
         }
 
         .btn-outline:hover {
-            border-color: white;
-            background: rgba(255,255,255,.08);
-        }
-
-        .hero-stat-box {
-            justify-self: end;
-            width: 320px;
-            background: rgba(23,26,29,.88);
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255,255,255,.12);
-            border-left: 4px solid var(--lime);
-            padding: 28px;
-        }
-
-        .hero-stat-box strong {
-            color: var(--lime);
-            display: block;
-            font-size: 38px;
-            line-height: 1;
-            margin-bottom: 6px;
-        }
-
-        .hero-stat {
-            padding: 18px 0;
-            border-bottom: 1px solid rgba(255,255,255,.1);
-        }
-
-        .hero-stat:last-child {
-            border-bottom: 0;
-        }
-
-        .hero-stat small {
-            color: rgba(255,255,255,.66);
+            border-color: var(--carbon);
+            background: var(--concrete);
         }
 
 
@@ -339,7 +299,7 @@
         ========================================================= */
 
         .usp-bar {
-            background: var(--lime);
+            background: var(--concrete);
         }
 
         .usp-grid {
@@ -387,6 +347,13 @@
             align-items: start;
         }
 
+        .intro-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin-top: 24px;
+        }
+
         .intro-copy p {
             margin-bottom: 18px;
             color: #4C5256;
@@ -395,7 +362,7 @@
         .big-statement {
             margin-top: 25px;
             padding-left: 22px;
-            border-left: 5px solid var(--lime);
+            border-left: 2px solid var(--orange);
             font-size: 24px !important;
             font-weight: 700;
             color: var(--carbon) !important;
@@ -423,7 +390,7 @@
         .service-feature {
             display: grid;
             grid-template-columns: 1.05fr .95fr;
-            background: var(--carbon);
+            background: white;
             margin-bottom: 22px;
             min-height: 480px;
             overflow: hidden;
@@ -444,14 +411,14 @@
 
         .service-feature-copy {
             padding: 55px;
-            color: white;
+            color: var(--carbon);
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
 
         .service-feature-copy .eyebrow {
-            color: var(--lime);
+            color: var(--carbon);
         }
 
         .service-feature-copy h3 {
@@ -460,16 +427,16 @@
         }
 
         .service-feature-copy p {
-            color: rgba(255,255,255,.72);
+            color: var(--steel);
             max-width: 480px;
         }
 
         .feature-detail {
             margin-top: 30px;
             padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,.15);
+            border-top: 1px solid var(--border);
             font-size: 15px;
-            color: rgba(255,255,255,.65);
+            color: var(--steel);
         }
 
         .cards {
@@ -489,11 +456,11 @@
 
         .card:hover {
             transform: translateY(-4px);
-            border-color: var(--lime-dark);
+            border-color: var(--steel);
         }
 
         .card-number {
-            color: var(--lime-dark);
+            color: var(--carbon);
             font-weight: 800;
             font-family: monospace;
             font-size: 13px;
@@ -509,24 +476,14 @@
             font-size: 15px;
         }
 
-        .card::after {
-            content: "";
-            width: 36px;
-            height: 5px;
-            background: var(--lime);
-            position: absolute;
-            left: 30px;
-            bottom: 28px;
-        }
-
 
         /* =========================================================
            VALUE
         ========================================================= */
 
         .value {
-            background: var(--carbon);
-            color: white;
+            background: var(--light);
+            color: var(--carbon);
         }
 
         .value-grid {
@@ -537,11 +494,11 @@
         }
 
         .value h2 span {
-            color: var(--lime);
+            color: var(--carbon);
         }
 
         .value-copy > p {
-            color: rgba(255,255,255,.72);
+            color: var(--steel);
             margin-top: 22px;
             max-width: 600px;
         }
@@ -555,24 +512,24 @@
             grid-template-columns: 50px 1fr;
             gap: 20px;
             padding: 23px 0;
-            border-top: 1px solid rgba(255,255,255,.12);
+            border-top: 1px solid var(--border);
         }
 
         .value-number {
-            color: var(--lime);
+            color: var(--carbon);
             font-family: monospace;
             font-size: 15px;
             padding-top: 5px;
         }
 
         .value-item p {
-            color: rgba(255,255,255,.65);
+            color: var(--steel);
             font-size: 15px;
             margin-top: 5px;
         }
 
         .quote-panel {
-            background: var(--lime);
+            background: var(--concrete);
             color: var(--carbon);
             min-height: 420px;
             display: flex;
@@ -651,7 +608,7 @@
             align-self: flex-start;
             margin-top: 28px;
             font-weight: 800;
-            border-bottom: 3px solid var(--lime);
+            border-bottom: 1px solid var(--steel);
             padding-bottom: 3px;
         }
 
@@ -662,9 +619,9 @@
         }
 
         .partner-card {
-            border-top: 5px solid var(--lime);
-            background: var(--carbon);
-            color: white;
+            border-top: 1px solid var(--border);
+            background: var(--light);
+            color: var(--carbon);
             padding: 45px;
         }
 
@@ -674,7 +631,7 @@
         }
 
         .partner-card p {
-            color: rgba(255,255,255,.7);
+            color: var(--steel);
             max-width: 720px;
         }
 
@@ -682,7 +639,7 @@
             display: inline-block;
             margin-top: 25px;
             font-weight: 800;
-            border-bottom: 3px solid var(--lime);
+            border-bottom: 1px solid var(--steel);
             padding-bottom: 3px;
         }
 
@@ -708,7 +665,7 @@
         }
 
         .step-number {
-            color: var(--lime-dark);
+            color: var(--carbon);
             font-family: monospace;
             font-weight: 800;
             margin-bottom: 23px;
@@ -731,8 +688,8 @@
 
         .contact {
             padding: 0;
-            background: var(--carbon-dark);
-            color: white;
+            background: white;
+            color: var(--carbon);
         }
 
         .contact-grid {
@@ -751,17 +708,17 @@
         }
 
         .contact-main h2 span {
-            color: var(--lime);
+            color: var(--carbon);
         }
 
         .contact-main p {
-            color: rgba(255,255,255,.68);
+            color: var(--steel);
             margin-top: 20px;
             max-width: 600px;
         }
 
         .contact-details {
-            background: var(--lime);
+            background: var(--concrete);
             color: var(--carbon);
             padding: 85px 65px;
         }
@@ -795,8 +752,8 @@
         ========================================================= */
 
         footer {
-            background: #090B0C;
-            color: rgba(255,255,255,.58);
+            background: var(--light);
+            color: var(--steel);
             padding: 28px 0;
             font-size: 13px;
         }
@@ -808,7 +765,7 @@
         }
 
         footer strong {
-            color: white;
+            color: var(--carbon);
         }
 
 
@@ -824,11 +781,11 @@
                 top: 84px;
                 left: 0;
                 right: 0;
-                background: var(--carbon);
+                background: white;
                 padding: 25px;
                 flex-direction: column;
                 align-items: stretch;
-                border-top: 1px solid rgba(255,255,255,.1);
+                border-top: 1px solid var(--border);
             }
 
             nav.active {
@@ -843,7 +800,6 @@
                 background-position: 62% center;
             }
 
-            .hero-grid,
             .intro-grid,
             .value-grid,
             .service-feature,
@@ -858,12 +814,6 @@
 
             .hero-grid {
                 min-height: auto;
-            }
-
-            .hero-stat-box {
-                justify-self: start;
-                width: 100%;
-                margin-bottom: 60px;
             }
 
             .service-feature-image {
@@ -936,12 +886,7 @@
 
             .hero {
                 background:
-                    linear-gradient(
-                        90deg,
-                        rgba(13,15,17,.96) 0%,
-                        rgba(13,15,17,.88) 55%,
-                        rgba(13,15,17,.58) 100%
-                    ),
+                    linear-gradient(180deg, #F5F5F2 0%, rgba(245,245,242,.96) 62%, rgba(245,245,242,.65) 100%),
                     url("assets/herogrondzuiger.JPG");
 
                 background-size: cover;
@@ -1033,6 +978,16 @@
 
 
 <body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <filter id="brand-accent-orange" color-interpolation-filters="sRGB">
+        <!-- Convert the lime accent while preserving neutral whites and darks. -->
+        <feColorMatrix type="matrix" values="
+            1  0.358 -0.358 0 0
+            0  0.461  0.539 0 0
+            0 -0.031  1.031 0 0
+            0  0      0     1 0"/>
+    </filter>
+</svg>
 
 
 <!-- =========================================================
@@ -1060,26 +1015,16 @@
 
         <nav id="mainNav">
 
-            <a href="#diensten">
-                Diensten
-            </a>
-
             <a href="#waarom">
                 Waarom grondzuigen
             </a>
 
             <a href="#partners">
-                Voor aannemers
+                Samenwerken
             </a>
 
-            <a href="#werkwijze">
-                Werkwijze
-            </a>
-
-            <a href="https://wa.me/31636273933?text=Hallo%2C%20ik%20heb%20een%20machine%20nodig%20voor%20een%20project."
-               class="header-cta"
-               target="_blank"
-               rel="noopener">
+            <a href="#contact"
+               class="header-cta">
                 Machine nodig?
             </a>
 
@@ -1126,76 +1071,15 @@
 
             <div class="hero-actions">
 
-                <a href="https://wa.me/31636273933?text=Hallo%2C%20ik%20heb%20een%20machine%20nodig%20voor%20een%20project."
-                   class="btn btn-primary"
-                   target="_blank"
-                   rel="noopener">
+                <a href="#contact"
+                   class="btn btn-primary">
                     Machine nodig?
                 </a>
 
-                <a href="#diensten"
-                   class="btn btn-outline">
-                    Bekijk toepassingen
-                </a>
-
             </div>
 
         </div>
 
-
-        <div class="hero-stat-box">
-
-            <div class="hero-stat">
-
-                <strong>NL</strong>
-
-                <span>
-                    Landelijk inzetbaar
-                </span>
-
-                <br>
-
-                <small>
-                    Vanuit regio Rotterdam
-                </small>
-
-            </div>
-
-
-            <div class="hero-stat">
-
-                <strong>01</strong>
-
-                <span>
-                    Professionele grondzuigcapaciteit
-                </span>
-
-                <br>
-
-                <small>
-                    Voor infra, bouw en industrie
-                </small>
-
-            </div>
-
-
-            <div class="hero-stat">
-
-                <strong>SNEL</strong>
-
-                <span>
-                    Schakelen wanneer capaciteit nodig is
-                </span>
-
-                <br>
-
-                <small>
-                    Voor projectwerk, piekbelasting en extra inzet
-                </small>
-
-            </div>
-
-        </div>
 
     </div>
 
@@ -1231,7 +1115,7 @@
             </strong>
 
             <span>
-                Gericht verwijderen waar graven niet past.
+                Gericht verwijderen zoals uitzuigen van kruipruimtes, kelders of wegzuigen van daken
             </span>
 
         </div>
@@ -1273,6 +1157,14 @@
                 Vrijzuigen waar gecontroleerd werken nodig is.
             </h2>
 
+            <img class="intro-image"
+                 src="assets/vrijzuigenleiding.jpeg"
+                 alt="Medewerker zuigt met een zuigbuis een leiding vrij"
+                 width="1200"
+                 height="1600"
+                 loading="lazy"
+                 decoding="async">
+
         </div>
 
 
@@ -1310,310 +1202,6 @@
 
 
 <!-- =========================================================
-     SERVICES / TOEPASSINGEN
-========================================================= -->
-
-<section class="services"
-         id="diensten">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <div class="eyebrow">
-                Toepassingen
-            </div>
-
-            <h2>
-                Zuigkracht waar gecontroleerd werken telt.
-            </h2>
-
-            <p>
-                Voor ondergrondse infra, bouwprojecten en situaties
-                waarin grond of ander los materiaal gericht moet
-                worden verwijderd.
-            </p>
-
-        </div>
-
-
-        <!-- GROOT PRAKTIJKBEELD -->
-
-        <div class="service-feature">
-
-            <div class="service-feature-image">
-
-                <img
-                    src="assets/vrijzuigenleiding.jpeg"
-                    alt="Grondzuigwerk rondom bestaande kabels en leidingen"
-                    loading="lazy">
-
-            </div>
-
-
-            <div class="service-feature-copy">
-
-                <div class="eyebrow">
-                    Rond bestaande infrastructuur
-                </div>
-
-                <h3>
-                    Gericht vrijzuigen waar ruimte beperkt is.
-                </h3>
-
-                <p>
-                    Grond en los materiaal verwijderen rondom kabels,
-                    leidingen en andere bestaande infrastructuur.
-                    De zuigmond wordt precies ingezet waar materiaal weg moet.
-                </p>
-
-                <div class="feature-detail">
-                    Kabels • leidingen • aansluitingen • tracés • putten
-                </div>
-
-            </div>
-
-        </div>
-
-
-
-        <!-- DIENSTEN CARDS -->
-
-        <div class="cards">
-
-            <article class="card">
-
-                <div class="card-number">
-                    01 / INFRA
-                </div>
-
-                <h3>
-                    Kabels & leidingen vrijzuigen
-                </h3>
-
-                <p>
-                    Grond gecontroleerd verwijderen rondom bestaande
-                    kabels, leidingen en andere ondergrondse
-                    infrastructuur.
-                </p>
-
-            </article>
-
-
-            <article class="card">
-
-                <div class="card-number">
-                    02 / TRACÉS
-                </div>
-
-                <h3>
-                    Sleuven & tracés
-                </h3>
-
-                <p>
-                    Tracés, kruisingen en aansluitingen vrijmaken
-                    voor aanleg, onderhoud en vervanging van
-                    infrastructuur.
-                </p>
-
-            </article>
-
-
-            <article class="card">
-
-                <div class="card-number">
-                    03 / PUTTEN
-                </div>
-
-                <h3>
-                    Putten & aansluitingen
-                </h3>
-
-                <p>
-                    Materiaal verwijderen bij putten, aansluitingen
-                    en locaties waar traditioneel ontgraven lastig is.
-                </p>
-
-            </article>
-
-
-            <article class="card">
-
-                <div class="card-number">
-                    04 / BEREIK
-                </div>
-
-                <h3>
-                    Moeilijk bereikbare locaties
-                </h3>
-
-                <p>
-                    Materiaal verwijderen op locaties waar ruimte
-                    voor ander zwaar materieel beperkt is.
-                </p>
-
-            </article>
-
-
-            <article class="card">
-
-                <div class="card-number">
-                    05 / BOUW
-                </div>
-
-                <h3>
-                    Bouw & industrie
-                </h3>
-
-                <p>
-                    Zuigcapaciteit voor het verwijderen van grond
-                    en andere droge, losse materialen.
-                </p>
-
-            </article>
-
-
-            <article class="card">
-
-                <div class="card-number">
-                    06 / CAPACITEIT
-                </div>
-
-                <h3>
-                    Extra machine nodig?
-                </h3>
-
-                <p>
-                    Aanvullende capaciteit voor aannemers en
-                    collega-grondzuigbedrijven bij piekbelasting
-                    of projectwerk.
-                </p>
-
-            </article>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     VALUE
-========================================================= -->
-
-<section class="value">
-
-    <div class="container value-grid">
-
-        <div class="value-copy">
-
-            <div class="eyebrow">
-                Onze aanpak
-            </div>
-
-            <h2>
-                Veel vermogen.
-                <span>Volledige controle.</span>
-            </h2>
-
-            <p>
-                Zuigkracht gericht inzetten op de plek waar materiaal
-                weg moet. Rond kabels en leidingen, bij tracés en putten
-                of op locaties waar ander materieel beperkt uit de voeten kan.
-            </p>
-
-
-            <div class="value-list">
-
-                <div class="value-item">
-
-                    <div class="value-number">
-                        01
-                    </div>
-
-                    <div>
-
-                        <h3>
-                            Productie maken
-                        </h3>
-
-                        <p>
-                            Professionele zuiginstallaties voor het
-                            verwijderen van grote hoeveelheden grond
-                            en los materiaal.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="value-item">
-
-                    <div class="value-number">
-                        02
-                    </div>
-
-                    <div>
-
-                        <h3>
-                            Gericht vrijzuigen
-                        </h3>
-
-                        <p>
-                            Materiaal verwijderen rondom kabels,
-                            leidingen en bestaande infrastructuur.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="value-item">
-
-                    <div class="value-number">
-                        03
-                    </div>
-
-                    <div>
-
-                        <h3>
-                            Snel inzet bepalen
-                        </h3>
-
-                        <p>
-                            Project, locatie en werkzaamheden bespreken.
-                            Daarna bepalen we welke machine en capaciteit
-                            nodig zijn.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="quote-panel">
-
-            <blockquote>
-                “Zuigkracht waar gecontroleerd werken telt.”
-            </blockquote>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
      PARTNERS / AANNEMERS
 ========================================================= -->
 
@@ -1628,7 +1216,7 @@
             </div>
 
             <h2>
-                Capaciteit wanneer het werk daarom vraagt.
+                Grondzuigen op de bouwplaats
             </h2>
 
         </div>
@@ -1655,22 +1243,13 @@
                 </div>
 
                 <h3>
-                    Kabels vrij. Klaar voor de volgende stap.
+                    Kabels en leidingen vrijzuigen
                 </h3>
 
                 <p>
-                    Tijdelijke of structurele grondzuigcapaciteit
-                    voor projecten in infra, bouw en industrie.
-                    We bepalen de inzet op basis van de werkzaamheden,
-                    locatie en planning.
+                    We zuigen grond rond kabels en leidingen weg, zodat
+                    ze vrijkomen voor inspectie, onderhoud of vervanging.
                 </p>
-
-                <a href="https://wa.me/31636273933?text=Hallo%2C%20ik%20wil%20graag%20een%20project%20bespreken."
-                   class="link"
-                   target="_blank"
-                   rel="noopener">
-                    Bespreek je project →
-                </a>
 
             </div>
 
@@ -1688,122 +1267,13 @@
                 </div>
 
                 <h3>
-                    Extra capaciteit nodig? Wij draaien mee.
+                    Ondersteuning bij piekbelasting
                 </h3>
 
                 <p>
-                    Een machine tekort, piekbelasting of een groter
-                    project? Grondzuigtechniek Nederland kan als
-                    capaciteitspartner meedraaien.
-                </p>
-
-                <a href="https://wa.me/31636273933?text=Hallo%2C%20ik%20wil%20graag%20extra%20grondzuigcapaciteit%20bespreken."
-                   class="link"
-                   target="_blank"
-                   rel="noopener">
-                    Capaciteit bespreken →
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     PROCESS
-========================================================= -->
-
-<section class="process"
-         id="werkwijze">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <div class="eyebrow">
-                Werkwijze
-            </div>
-
-            <h2>
-                Van aanvraag naar inzet.
-            </h2>
-
-        </div>
-
-
-        <div class="steps">
-
-            <div class="step">
-
-                <div class="step-number">
-                    01
-                </div>
-
-                <h3>
-                    Project bespreken
-                </h3>
-
-                <p>
-                    Waar, wanneer en wat moet worden vrijgemaakt?
-                </p>
-
-            </div>
-
-
-            <div class="step">
-
-                <div class="step-number">
-                    02
-                </div>
-
-                <h3>
-                    Inzet bepalen
-                </h3>
-
-                <p>
-                    We bekijken welke machine en capaciteit
-                    bij het werk passen.
-                </p>
-
-            </div>
-
-
-            <div class="step">
-
-                <div class="step-number">
-                    03
-                </div>
-
-                <h3>
-                    Planning afstemmen
-                </h3>
-
-                <p>
-                    Locatie, werkzaamheden en inzet
-                    worden praktisch afgestemd.
-                </p>
-
-            </div>
-
-
-            <div class="step">
-
-                <div class="step-number">
-                    04
-                </div>
-
-                <h3>
-                    Vrijzuigen
-                </h3>
-
-                <p>
-                    Grond en materiaal gericht verwijderen
-                    zodat de volgende stap kan worden gezet.
+                    We draaien mee als extra grondzuigcapaciteit bij
+                    piekbelasting, grotere projecten of een tijdelijk
+                    tekort aan machines.
                 </p>
 
             </div>
@@ -1827,19 +1297,13 @@
 
         <div class="contact-main">
 
-            <div class="eyebrow">
-                Grondzuigcapaciteit nodig?
-            </div>
-
             <h2>
-                Vertel wat er moet gebeuren.
-                <span>Dan bepalen we de inzet.</span>
+                Bespreek je project
             </h2>
 
             <p>
-                Een project, extra capaciteit of snel een machine
-                nodig? Neem direct contact op om de werkzaamheden,
-                locatie en planning te bespreken.
+                Bel ons of stuur een WhatsApp-bericht met de
+                werkzaamheden, locatie en gewenste datum.
             </p>
 
 
@@ -1854,7 +1318,7 @@
                    class="btn btn-outline"
                    target="_blank"
                    rel="noopener">
-                    Stuur een WhatsApp bericht
+                    Stuur een WhatsApp-bericht
                 </a>
 
             </div>
