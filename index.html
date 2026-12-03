@@ -268,7 +268,8 @@
             min-height: min(620px, calc(100svh - 84px));
             color: var(--carbon);
             display: flex;
-            align-items: center;
+            align-items: flex-start;
+            padding: 0;
             position: relative;
             overflow: hidden;
         }
@@ -276,7 +277,7 @@
         .hero-grid {
             display: grid;
             grid-template-columns: minmax(0, 1fr);
-            align-items: center;
+            align-items: start;
             min-height: min(620px, calc(100svh - 84px));
             position: relative;
             z-index: 2;
@@ -285,7 +286,7 @@
         .hero-content {
             max-width: 900px;
             min-width: 0;
-            padding: 48px 0;
+            padding: clamp(40px, 7vh, 72px) 0 64px;
         }
 
         h1,
